@@ -151,7 +151,7 @@ footer{background:var(--navy-deep);color:#cfe3d6;padding:24px 0;font-size:14px;m
 
 <script>
 // 1. Paste your Google Apps Script web app URL between the quotes.
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw_biZNcH0QBgbJVJKHGNZxKa0fvo7o4Omr0ldOhlhtOacv0XYH_8xaADAO5mNtQQS1/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz76yYI13PDBVevNa0IWtWIkqK9kUabK1QzME5vNEsjMdgXhJwKqEeR2uUnxIQCRXHO/exec";
 // 2. Opening and closing dates shown at the top of the form.
 document.getElementById("opens").textContent = "10 December 2026";
 document.getElementById("deadline").textContent = "10 January 2027";
@@ -192,7 +192,7 @@ form.addEventListener("submit", async e=>{
     document.getElementById("ref").textContent=j.ref;
     form.style.display="none"; document.getElementById("done").style.display="block"; window.scrollTo({top:0,behavior:"smooth"});
   }catch(err){
-    status.textContent="Submission failed. Check your connection and try again, or email your abstract to stepcon@stephensint.com.";
+    status.textContent="Submission failed. Check your connection and try again, or email your abstract to stepcon@stephensint.com. (Details: "+(err&&err.message?err.message:err)+")";
   }finally{ btn.disabled=false; btn.textContent="Submit abstract"; }
 });
 form.addEventListener("reset",()=>setTimeout(()=>{updateCount();status.textContent="";form.querySelectorAll(".bad").forEach(n=>n.classList.remove("bad"));},0));
